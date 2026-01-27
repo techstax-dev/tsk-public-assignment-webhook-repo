@@ -1,14 +1,16 @@
+import os
 from flask import Flask
-
+from flask_cors import CORS
+from dotenv import load_dotenv
 from app.webhook.routes import webhook
+from app.extensions import mongo
 
 
-# Creating our flask app
 def create_app():
-
+    load_dotenv()
     app = Flask(__name__)
-    
-    # registering all the blueprints
+    app.config["MONGO_URI"] = os.getenv("MONGO_URI")
+    mongo.init_app(app)
+    CORS(app)
     app.register_blueprint(webhook)
-    
     return app
